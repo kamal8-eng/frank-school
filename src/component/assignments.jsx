@@ -1,64 +1,23 @@
-import { useState } from "react";
-
 function Assignments() {
-  const [assignments, setAssignments] = useState([
-    { subject: "Mathematics", title: "Algebra Homework", due: "2025-11-26", status: "Pending" },
-    { subject: "English", title: "Essay on Shakespeare", due: "2025-11-25", status: "Completed" },
-    { subject: "Biology", title: "Lab Report", due: "2025-11-27", status: "Pending" },
-    { subject: "Chemistry", title: "Periodic Table Quiz", due: "2025-11-24", status: "Pending" }, // overdue
-  ]);
-
-  const isOverdue = (dueDate, status) => {
-    const today = new Date();
-    const due = new Date(dueDate);
-    return status !== "Completed" && due < today;
-  };
-
-  const markCompleted = (index) => {
-    const updated = [...assignments];
-    updated[index].status = "Completed";
-    setAssignments(updated);
-  };
+  const assignments = [
+    { title: "Math Homework 1", subject: "Mathematics", due: "2025-11-26", status: "Pending" },
+    { title: "English Essay", subject: "English", due: "2025-11-25", status: "Completed" },
+    { title: "Biology Lab Report", subject: "Biology", due: "2025-11-27", status: "Pending" },
+  ];
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 min-h-[80vh]">
-      <h2 className="text-2xl font-bold text-gray-800 mb-4">Assignments</h2>
-      <ul className="space-y-4">
-        {assignments.map((a, index) => {
-          const overdue = isOverdue(a.due, a.status);
-          return (
-            <li
-              key={index}
-              className={`bg-gray-50 p-4 rounded-lg shadow flex justify-between items-center ${
-                overdue ? "border-l-4 border-red-500" : ""
-              }`}
-            >
-              <div>
-                <h3 className="font-bold text-gray-800">{a.title}</h3>
-                <p className="text-gray-500 text-sm">{a.subject}</p>
-                <p className="text-gray-500 text-sm">Due: {a.due}</p>
-              </div>
-              <div className="flex items-center space-x-4">
-                <span
-                  className={`font-semibold ${
-                    a.status === "Completed" ? "text-green-500" : overdue ? "text-red-500" : "text-yellow-500"
-                  }`}
-                >
-                  {a.status}
-                </span>
-                {a.status !== "Completed" && (
-                  <button
-                    onClick={() => markCompleted(index)}
-                    className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition text-sm"
-                  >
-                    Mark Completed
-                  </button>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+    <div className="bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-10 min-h-[80vh]">
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4">Assignments</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+        {assignments.map((a, index) => (
+          <div key={index} className={`p-4 rounded-lg shadow ${a.status === "Pending" ? "border-l-4 border-yellow-500" : "border-l-4 border-green-500"}`}>
+            <h3 className="font-semibold text-gray-800">{a.title}</h3>
+            <p className="text-gray-500 text-sm">{a.subject}</p>
+            <p className="text-gray-400 text-sm">Due: {a.due}</p>
+            <p className={`font-semibold mt-2 ${a.status === "Pending" ? "text-yellow-600" : "text-green-600"}`}>{a.status}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

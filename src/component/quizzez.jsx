@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Quizzez() {
+function StudentQuiz() {
   const quiz = {
     title: "Algebra Quiz",
     subject: "Mathematics",
@@ -18,13 +18,6 @@ function Quizzez() {
         question: "Simplify: 2x + 3x",
         answer: "5x",
       },
-      {
-        id: 3,
-        type: "mcq",
-        question: "Which of these is a prime number?",
-        options: ["4", "6", "11", "15"],
-        answer: "11",
-      },
     ],
   };
 
@@ -32,9 +25,7 @@ function Quizzez() {
   const [submitted, setSubmitted] = useState(false);
   const [score, setScore] = useState(0);
 
-  const handleChange = (qId, value) => {
-    setAnswers({ ...answers, [qId]: value });
-  };
+  const handleChange = (qId, value) => setAnswers({ ...answers, [qId]: value });
 
   const handleSubmit = () => {
     let calculatedScore = 0;
@@ -48,18 +39,16 @@ function Quizzez() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 min-h-[80vh]">
-      <h2 className="text-2xl font-bold text-gray-800 mb-4">{quiz.title}</h2>
-      <p className="text-gray-500 mb-6">{quiz.subject}</p>
+    <div className="bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-10 min-h-[80vh]">
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-4">{quiz.title}</h2>
+      <p className="text-gray-500 mb-4">{quiz.subject}</p>
 
-      {quiz.questions.map((q, index) => (
-        <div key={q.id} className="mb-6">
-          <p className="font-semibold mb-2">
-            {index + 1}. {q.question}
-          </p>
+      {quiz.questions.map((q, idx) => (
+        <div key={q.id} className="mb-4 sm:mb-6">
+          <p className="font-semibold mb-2">{idx + 1}. {q.question}</p>
 
           {q.type === "mcq" && (
-            <div className="space-y-2">
+            <div className="flex flex-col space-y-2">
               {q.options.map((opt) => (
                 <label key={opt} className="flex items-center space-x-2">
                   <input
@@ -67,8 +56,8 @@ function Quizzez() {
                     name={`q-${q.id}`}
                     value={opt}
                     disabled={submitted}
-                    onChange={(e) => handleChange(q.id, e.target.value)}
                     checked={answers[q.id] === opt}
+                    onChange={(e) => handleChange(q.id, e.target.value)}
                   />
                   <span>{opt}</span>
                 </label>
@@ -106,4 +95,4 @@ function Quizzez() {
   );
 }
 
-export default Quizzez;
+export default StudentQuiz;

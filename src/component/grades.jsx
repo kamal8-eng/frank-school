@@ -1,23 +1,32 @@
 function Grades() {
   const grades = [
-    { subject: 'Mathematics', grade: 'A' },
-    { subject: 'English', grade: 'B+' },
-    { subject: 'Biology', grade: 'A-' },
-    { subject: 'Chemistry', grade: 'B' },
-    { subject: 'Physics', grade: 'A' },
+    { subject: "Mathematics", score: 88 },
+    { subject: "English", score: 92 },
+    { subject: "Biology", score: 85 },
+    { subject: "Chemistry", score: 90 },
   ];
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 min-h-[80vh]">
-      <h2 className="text-2xl font-bold text-gray-800 mb-4">Grades</h2>
-      <ul className="space-y-4">
-        {grades.map((g, index) => (
-          <li key={index} className="bg-gray-50 p-4 rounded-lg shadow flex justify-between">
-            <span>{g.subject}</span>
-            <span className="font-bold">{g.grade}</span>
-          </li>
-        ))}
-      </ul>
+    <div className="bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-10 min-h-[80vh]">
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4">Grades</h2>
+      <div className="overflow-x-auto">
+        <table className="min-w-full bg-gray-50 rounded-lg">
+          <thead>
+            <tr>
+              <th className="text-left px-4 py-2">Subject</th>
+              <th className="text-left px-4 py-2">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {grades.map((g, index) => (
+              <tr key={index} className="border-t">
+                <td className="px-4 py-2">{g.subject}</td>
+                <td className="px-4 py-2">{g.score}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
